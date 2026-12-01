@@ -1,6 +1,6 @@
 # Ứng dụng thuật toán di truyền trong tối ưu hóa
 
-**Chuyên đề 2 – Nhóm 16 – Khoa Điện tử Viễn thông, Trường Đại học Bách khoa, Đại học Đà Nẵng.**
+**Chuyên đề 2 – Nhóm 16 – Khoa Điện tử - Trí tuệ nhân tạo, Trường Đại học Bách khoa, Đại học Đà Nẵng.**
 
 Hệ thống nghiên cứu ba dạng bài toán: tối ưu hàm benchmark liên tục (Sphere, Rosenbrock, Rastrigin, Ackley), tối ưu chu trình TSP và tối ưu năng lượng mạng cảm biến không dây WSN. GA Engine dùng chung Tournament Selection, elitism và các toán tử phù hợp với từng dạng nghiệm. So sánh GA, AGA (đột biến thích nghi) và AGA-R (thêm tái khởi tạo khi đình trệ).
 
