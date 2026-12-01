@@ -1,6 +1,8 @@
 const $=id=>document.getElementById(id),form=$('form');let result=null,timer=null,worker=null;
 const names={TSP:'Tối ưu hóa đường đi',Benchmark:'Tối ưu hàm toán học',WSN:'Tối ưu năng lượng mạng'};
-function visibility(){let p=form.elements.problem.value;document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(p));let opt=form.elements.method.querySelector('option[value="AGA-R+2opt"]')||form.elements.method.options[3];opt.disabled=p!=='TSP';if(opt.disabled&&form.elements.method.value==='AGA-R+2opt')form.elements.method.value='AGA-R';$('title').textContent=names[p]}
+let manualN=30;
+function visibility(){let p=form.elements.problem.value;document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(p));let opt=form.elements.method.querySelector('option[value="AGA-R+2opt"]')||form.elements.method.options[3];opt.disabled=p!=='TSP';if(opt.disabled&&form.elements.method.value==='AGA-R+2opt')form.elements.method.value='AGA-R';$('title').textContent=names[p];const fixed=p==='TSP'&&form.elements.dataset.value==='berlin52';const n=form.elements.n;if(fixed&&!n.readOnly)manualN=+n.value;if(!fixed&&n.readOnly)n.value=manualN;n.readOnly=fixed;if(fixed)n.value=52;}
+form.elements.dataset.onchange=visibility;
 form.elements.problem.onchange=()=>{visibility();let w=form.elements.problem.value==='WSN';form.elements.P.value=w?12:32;form.elements.G.value=w?6:80};visibility();
 function clear(c){let x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return x}
 function dots(ctx,pts,scale,col,r=4){ctx.fillStyle=col;for(let p of pts){let [x,y]=scale(p);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}}
