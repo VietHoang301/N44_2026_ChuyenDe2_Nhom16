@@ -1,3 +1,5 @@
 # Kiểm thử và dữ liệu
 
-Lần chạy nghiên cứu chính: 846 dòng kết quả tối ưu liên tục/TSP (bao gồm sáu lượt NN/NN+2opt), 720 lượt mô phỏng WSN, 270 lượt khảo sát tham số; 30 seed độc lập cho mỗi cấu hình ngẫu nhiên. Dữ liệu và biểu đồ cùng lần chạy được cung cấp trong gói ZIP. Kiểm thử Python và API demo đã chạy cục bộ; giao diện trình duyệt đã chạy qua server.py. Phiên bản GitHub Pages dùng Pyodide nhưng cần xác nhận triển khai thực tế, không đồng nhất với việc kiểm thử local.
+Bản trước chỉnh biểu đồ (c3837d3) đã vượt qua GA tests và Deploy demo. Xem Actions để xác nhận trạng thái commit hiện tại. Việc deploy thành công không thay thế kiểm thử thao tác trình duyệt.
+
+Dữ liệu gốc: 846 kết quả hàm chuẩn/TSP, 720 WSN, 270 khảo sát; 30 seed mỗi cấu hình ngẫu nhiên. Các bảng tổng hợp trong results/ được lấy từ lần chạy báo cáo. Dữ liệu thô, biểu đồ gốc trong ZIP bàn giao; workflow Research artifacts tạo lại đầy đủ dữ liệu và hình, thời gian chạy mới không thay thế số liệu thời gian gốc. Demo Rastrigin 2D là minh họa riêng.

@@ -1,0 +1,28 @@
+name: Research artifacts
+on:
+  push:
+    branches: [main]
+    paths: ['ga.py','models.py','research.py','plots.py','experiment.py','rastrigin_demo.py','diagrams.py','requirements-research.txt','.github/workflows/research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-research.txt
+      - run: python research.py --out reproduced_results
+      - run: python rastrigin_demo.py --out reproduced_results
+      - run: python diagrams.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-results
+          path: |
+            reproduced_results/
+            diagrams/
+          retention-days: 90
