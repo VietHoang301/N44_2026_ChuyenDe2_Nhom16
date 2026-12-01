@@ -1,0 +1,7 @@
+problem,p_raw
+Ackley,0.009765625
+Rastrigin,0.275390625
+Rosenbrock,1.0
+Sphere,0.00390625
+TSP-12,0.125
+TSP-30,0.013671875
