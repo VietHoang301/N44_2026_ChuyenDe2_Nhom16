@@ -2,7 +2,7 @@
 import numpy as np
 from time import perf_counter
 
-def ga(p, P=32, G=80, method='GA', seed=0, pc=0.9, pm=0.15, stall=12):
+def ga(p, P=32, G=80, method='GA', seed=0, pc=0.9, pm=0.15, stall=12, callback=None):
     r = np.random.default_rng(seed)
     t = perf_counter()
     pop = p.init(P, r)
@@ -11,6 +11,8 @@ def ga(p, P=32, G=80, method='GA', seed=0, pc=0.9, pm=0.15, stall=12):
     val = float(f.min())
     h = [val]
     stale = 0
+    if callback is not None:
+        callback(0, pop.copy(), best.copy(), val)
     for _ in range(G):
         rate = pm if method == 'GA' else 0.05 + 0.4 * (1 - p.diversity(pop))
         ix = r.integers(P, size=(2, P - 1, 3))
@@ -29,6 +31,8 @@ def ga(p, P=32, G=80, method='GA', seed=0, pc=0.9, pm=0.15, stall=12):
         best = pop[j].copy()
         val = float(f[j])
         h.append(val)
+        if callback is not None:
+            callback(len(h)-1, pop.copy(), best.copy(), val)
     return (best, val, np.array(h), perf_counter() - t)
 
 class Continuous:

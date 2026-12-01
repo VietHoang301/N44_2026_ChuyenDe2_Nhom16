@@ -1,11 +1,3 @@
-# Kiểm thử khi đóng gói
+# Kiểm thử và dữ liệu
 
-Môi trường: Python 3.13.5, NumPy 2.3.5, Pandas 2.2.3, Matplotlib 3.10.8, SciPy 1.17.0.
-
-- PASS test_ga.py: nghiệm benchmark, hoán vị TSP, cận tối ưu, elitism, ràng buộc WSN và năng lượng.
-- PASS test_demo.py: 9 tổ hợp bài toán/phương pháp; kiểm thử phản hồi 200/400/404.
-- PASS yêu cầu HTTP thật qua localhost (Benchmark, n=2, P=8, G=3).
-- PASS 22 cấu hình benchmark/TSP seed 0 khớp giá trị hàm mục tiêu đã lưu.
-- PASS 12 cấu hình WSN seed 0 khớp FND/HND/LND/delivered.
-
-Chưa chạy lại toàn bộ mọi seed; chưa kiểm thử thao tác bằng trình duyệt Windows hay Streamlit. Mã Python cốt lõi được đối chiếu Git blob SHA với bản đã kiểm thử. Trạng thái CI xem tại Actions.
+Lần chạy nghiên cứu chính: 846 dòng kết quả tối ưu liên tục/TSP (bao gồm sáu lượt NN/NN+2opt), 720 lượt mô phỏng WSN, 270 lượt khảo sát tham số; 30 seed độc lập cho mỗi cấu hình ngẫu nhiên. Dữ liệu và biểu đồ cùng lần chạy được cung cấp trong gói ZIP. Kiểm thử Python và API demo đã chạy cục bộ; giao diện trình duyệt đã chạy qua server.py. Phiên bản GitHub Pages dùng Pyodide nhưng cần xác nhận triển khai thực tế, không đồng nhất với việc kiểm thử local.

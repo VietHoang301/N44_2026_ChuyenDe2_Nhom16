@@ -1,0 +1,3 @@
+importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+let ready=(async()=>{let p=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});await p.loadPackage('numpy');for(let f of ['ga.py','models.py','demo_api.py']){let r=await fetch(f);if(!r.ok)throw Error('Missing '+f);p.FS.writeFile(f,await r.text())}await p.runPythonAsync('import json\nfrom demo_api import calculate');return p})();
+onmessage=async e=>{try{let p=await ready;p.globals.set('request_json',JSON.stringify(e.data));let s=await p.runPythonAsync('json.dumps(calculate(json.loads(request_json)), allow_nan=False)');postMessage(JSON.parse(s))}catch(e){postMessage({error:String(e)})}};
