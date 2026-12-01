@@ -14,7 +14,7 @@ Python 3.10 trở lên:
 
 Mở http://127.0.0.1:8503/. Chọn bài toán, thuật toán, kích thước quần thể, số thế hệ; chạy và kéo thanh tiến trình để xem từng bước. Có thể tải lịch sử hội tụ CSV. WSN hiển thị sơ đồ phân cụm vòng đầu và số nút/năng lượng theo từng vòng. Demo hàm chuẩn dùng hai chiều để trực quan hóa; thực nghiệm chính dùng mười chiều.
 
-## Tái lập nghiên cứu
+## Chạy chương trình
 
     python test_ga.py
     python -m unittest -v test_upgrade
@@ -36,6 +36,3 @@ Workflow pages.yml đóng gói web/ cùng ga.py, models.py, demo_api.py. Chọn 
 - test_ga.py, test_upgrade.py: kiểm thử.
 - diagrams.py: tạo lưu đồ.
 
-## Giới hạn
-
-2-opt làm tăng ngân sách tính toán; phải xem đồng thời chất lượng và thời gian/số kiểm tra cạnh. WSN là mô phỏng năng lượng đơn giản, LEACH-like không phải triển khai đầy đủ LEACH. AGA-R không luôn tốt hơn các phương pháp so sánh. Berlin52 dùng khoảng cách EUC_2D làm tròn và giá trị tối ưu tham chiếu 7542. Nguồn: https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/.
